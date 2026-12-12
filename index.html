@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Casanova del Monjo · Guía del Huésped</title>
-  <meta name="theme-color" content="#064e3b" />
+  <meta name="theme-color" content="#132c22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Casanova" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -637,6 +643,34 @@
   <!-- TOAST DE CONFIRMACIÓN -->
   <div id="toast" class="toast-hidden fixed bottom-24 left-1/2 z-50 px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-bold shadow-xl">
     ¡Copiado!
+  </div>
+
+  <!-- MODAL INVITACIÓN A INSTALAR LA APP (A LOS 30 SEGUNDOS) -->
+  <div id="installModal" onclick="if(event.target === this) dismissInstallModal()" class="fixed inset-0 bg-stone-950/75 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl border border-stone-200">
+      <div class="flex items-center gap-3.5">
+        <img src="icon-192.png" alt="Casanova del Monjo" class="w-14 h-14 rounded-2xl shadow-md border border-stone-200 shrink-0" />
+        <div class="min-w-0">
+          <h3 id="txtInstallTitle" class="font-vectis text-lg text-stone-900 leading-tight">¿Instalar la guía en tu móvil?</h3>
+          <p id="txtInstallBody" class="text-xs text-stone-600 mt-1 leading-relaxed">
+            Guárdala en tu pantalla de inicio para entrar en un toque durante la estancia, incluso sin cobertura en el Montseny.
+          </p>
+        </div>
+      </div>
+
+      <!-- Instrucciones automáticas para iPhone/iPad o navegador sin botón nativo -->
+      <div id="installHintBox" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed"></div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" id="btnInstallLater" onclick="dismissInstallModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition active:scale-95">
+          Ahora no
+        </button>
+        <button type="button" id="btnInstallNow" onclick="triggerInstallApp()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#1b3d2f] hover:bg-[#132c22] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span id="txtInstallBtn">Instalar ahora</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL CÓDIGO QR -->

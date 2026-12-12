@@ -246,6 +246,7 @@ function renderAll() {
   setText('txtQrClose', t('btnClose'));
   setText('txtImgClose', t('btnClose'));
   setText('txtZoomHint', t('zoomHint'));
+  renderInstallModalTexts();
 
   // 1) Bloqueo por contraseña cifrada
   const passGate = document.getElementById('passwordGate');
@@ -802,8 +803,119 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     toggleImageModal(false);
     toggleQRModal(false);
+    dismissInstallModal(false);
   }
 });
+
+// =====================================================================
+// INSTALACIÓN PWA (PROMPT AUTOMÁTICO A LOS 30 SEGUNDOS)
+// =====================================================================
+let deferredInstallPrompt = null;
+
+function isAppInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true ||
+    safeGetStorage('cm_app_installed_v1') === '1';
+}
+
+function isIOSDevice() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent || '') ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function renderInstallModalTexts() {
+  setText('txtInstallTitle', t('installTitle'));
+  setText('txtInstallBody', t('installBody'));
+  setText('txtInstallBtn', t('installBtn'));
+  setText('btnInstallLater', t('installLater'));
+
+  const hintBox = document.getElementById('installHintBox');
+  const btnNow = document.getElementById('btnInstallNow');
+  if (!hintBox || !btnNow) return;
+
+  if (deferredInstallPrompt) {
+    hintBox.classList.add('hidden');
+    btnNow.classList.remove('hidden');
+  } else if (isIOSDevice()) {
+    hintBox.innerHTML = t('installIosSteps');
+    hintBox.classList.remove('hidden');
+    btnNow.classList.add('hidden');
+  } else {
+    hintBox.innerHTML = t('installManualHint');
+    hintBox.classList.remove('hidden');
+    btnNow.classList.add('hidden');
+  }
+}
+
+function showInstallModal() {
+  if (isAppInstalled() || safeGetStorage('cm_install_dismissed_v1') === '1') return;
+
+  // Si hay otro modal abierto justo al segundo 30, esperar 5 s para no molestar
+  const qrOpen = !document.getElementById('qrModal')?.classList.contains('hidden');
+  const imgOpen = !document.getElementById('imageModal')?.classList.contains('hidden');
+  if (qrOpen || imgOpen) {
+    setTimeout(showInstallModal, 5000);
+    return;
+  }
+
+  renderInstallModalTexts();
+  const modal = document.getElementById('installModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    refreshIcons();
+  }
+}
+
+function dismissInstallModal(remember = true) {
+  const modal = document.getElementById('installModal');
+  if (modal) modal.classList.add('hidden');
+  if (remember) safeSetStorage('cm_install_dismissed_v1', '1');
+}
+
+async function triggerInstallApp() {
+  if (!deferredInstallPrompt) {
+    renderInstallModalTexts();
+    return;
+  }
+  try {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (choice && choice.outcome === 'accepted') {
+      safeSetStorage('cm_app_installed_v1', '1');
+      dismissInstallModal(true);
+      showToast(t('installDone'));
+    } else {
+      dismissInstallModal(true);
+    }
+  } catch (e) {
+    dismissInstallModal(true);
+  }
+}
+
+function initPWA() {
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    renderInstallModalTexts();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    safeSetStorage('cm_app_installed_v1', '1');
+    dismissInstallModal(true);
+    showToast(t('installDone'));
+  });
+
+  // Preguntar a los 30 segundos de estar en la app
+  if (!isAppInstalled() && safeGetStorage('cm_install_dismissed_v1') !== '1') {
+    setTimeout(showInstallModal, 30000);
+  }
+}
 
 // =====================================================================
 // ARRANQUE INICIAL
@@ -811,3 +923,4 @@ document.addEventListener('keydown', (e) => {
 loadInitialState();
 initDynamicQR();
 renderAll();
+initPWA();

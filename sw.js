@@ -1,21 +1,21 @@
-const CACHE_NAME = 'casanova-guia-v5';
+const CACHE_NAME = 'casanova-guia-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css?v=5',
-  './crypto-vault.js?v=5',
-  './data-entorno.js?v=5',
-  './i18n.js?v=5',
-  './app.js?v=5',
-  './manifest.webmanifest?v=5',
+  './crypto-vault.js?v=6',
+  './data-entorno.js?v=6',
+  './i18n.js?v=6',
+  './app.js?v=6',
+  './manifest.webmanifest?v=6',
   './VectisW01-Regular.ttf',
   './masia-rural-casanova-del-monjo-montseny-arbucies.webp',
   './logotipo-casanova-del-monjo-montseny-blanco.webp',
   './animacion-oca-volando-casanova-del-monjo-montseny.gif',
   './cafetera-italiana-apartamento-la-masia-casanova-del-monjo.png',
   './cafetera-dolce-gusto-apartamento-les-agudes-casanova-del-monjo.png',
-  './icono-app-oca-casanova-del-monjo-192.png',
-  './icono-app-oca-casanova-del-monjo-512.png'
+  './icono-app-oca-casanova-del-monjo-192.png?v=6',
+  './icono-app-oca-casanova-del-monjo-512.png?v=6'
 ];
 
 self.addEventListener('install', (event) => {

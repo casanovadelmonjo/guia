@@ -528,6 +528,16 @@ function renderZone() {
       `);
     }
 
+    const emergencyCodeHtml = place.emergencyCode ? `
+      <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 space-y-1">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-stone-600">${t('emergencyCodeLabel')}</p>
+        <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-amber-200">
+          <span class="font-mono font-extrabold text-lg tracking-wider text-[#132c22]">${place.emergencyCode}</span>
+          <span class="text-[10px] font-bold text-stone-500">Casanova del Monjo</span>
+        </div>
+      </div>
+    ` : '';
+
     return `
       <article class="p-4 rounded-2xl border shadow-sm space-y-2 ${isEmergency ? 'bg-rose-50/80 border-rose-200' : 'bg-white border-stone-200'}">
         <div class="flex items-start justify-between gap-2">
@@ -544,6 +554,7 @@ function renderZone() {
           <div class="flex items-center gap-1.5 shrink-0">${actionButtons.join('')}</div>
         </div>
         <p class="text-xs text-stone-600 leading-relaxed">${desc}</p>
+        ${emergencyCodeHtml}
       </article>
     `;
   }).join('');
@@ -577,6 +588,7 @@ function renderCheckout() {
   setText('txtBtnWhatsapp', t('btnWhatsapp'));
   setText('txtBtnCallHost', t('btnCallHost'));
   setText('txtBtnEmergency', t('btnEmergency'));
+  setText('txtEmergencyCodeHelp', t('emergencyCodeHelp'));
 
   const trashLabelEl = document.getElementById('txtTrashCheckoutLabel');
   if (trashLabelEl) {

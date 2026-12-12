@@ -41,6 +41,7 @@ const PLACES = [
     categoria: "salud",
     tipo: "emergencia",
     phone: "112",
+    emergencyCode: "42AX22/2589",
     nombre: {
       es: "Emergencias 112",
       cat: "Emergències 112",
@@ -63,11 +64,11 @@ const PLACES = [
       de: "Polizei · Krankenwagen · Feuerwehr"
     },
     descripcion: {
-      es: "Teléfono único de emergencias. Dirección de la finca: Ctra. GI-543, km 3,5 · Arbúcies.",
-      cat: "Telèfon únic d'emergències. Adreça de la finca: Ctra. GI-543, km 3,5 · Arbúcies.",
-      en: "European emergency number. Property address: Ctra. GI-543, km 3.5 · Arbúcies.",
-      fr: "Numéro d'urgence européen. Adresse de la propriété : Ctra. GI-543, km 3,5 · Arbúcies.",
-      de: "Europäischer Notruf. Adresse des Hauses: Ctra. GI-543, km 3,5 · Arbúcies."
+      es: "En caso de emergencia, llama al 112 e indica este código oficial de geolocalización de la masía (Casanova del Monjo · Arbúcies):",
+      cat: "En cas d'emergència, truca al 112 i indica aquest codi oficial de geolocalització de la masia (Casanova del Monjo · Arbúcies):",
+      en: "In an emergency, call 112 and give this official farmhouse geolocation code (Casanova del Monjo · Arbúcies):",
+      fr: "En cas d'urgence, appelez le 112 et indiquez ce code officiel de géolocalisation du mas (Casanova del Monjo · Arbúcies) :",
+      de: "Im Notfall 112 anrufen und diesen offiziellen Geolokalisierungscode des Hauses angeben (Casanova del Monjo · Arbúcies):"
     }
   },
   {

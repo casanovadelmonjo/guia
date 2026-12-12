@@ -137,6 +137,8 @@ const I18N = {
     btnWhatsapp: "Escribir por WhatsApp",
     btnCallHost: "Llamar",
     btnEmergency: "Emergencias 112",
+    emergencyCodeLabel: "Código 112 de geolocalización de la masía",
+    emergencyCodeHelp: "En caso de emergencia, llama al 112 e indica este código oficial:",
     waGreeting: "¡Hola! Somos los huéspedes de {apt} (Casanova del Monjo) y tenemos una consulta.",
 
     // Aviso de llegada OK
@@ -283,6 +285,8 @@ const I18N = {
     btnWhatsapp: "Escriure per WhatsApp",
     btnCallHost: "Trucar",
     btnEmergency: "Emergències 112",
+    emergencyCodeLabel: "Codi 112 de geolocalització de la masia",
+    emergencyCodeHelp: "En cas d'emergència, truca al 112 i indica aquest codi oficial:",
     waGreeting: "Hola! Som els hostes de {apt} (Casanova del Monjo) i tenim una consulta.",
 
     arrivalConfirmTitle: "Ja esteu instal·lats?",
@@ -427,6 +431,8 @@ const I18N = {
     btnWhatsapp: "Message on WhatsApp",
     btnCallHost: "Call",
     btnEmergency: "Emergency 112",
+    emergencyCodeLabel: "Official 112 geolocation code",
+    emergencyCodeHelp: "In an emergency, call 112 and give this official code:",
     waGreeting: "Hi! We are staying at {apt} (Casanova del Monjo) and have a question.",
 
     arrivalConfirmTitle: "Settled in?",
@@ -571,6 +577,8 @@ const I18N = {
     btnWhatsapp: "Écrire sur WhatsApp",
     btnCallHost: "Appeler",
     btnEmergency: "Urgences 112",
+    emergencyCodeLabel: "Code officiel 112 de géolocalisation",
+    emergencyCodeHelp: "En cas d'urgence, appelez le 112 et indiquez ce code officiel :",
     waGreeting: "Bonjour ! Nous sommes les voyageurs de {apt} (Casanova del Monjo) et nous avons une question.",
 
     arrivalConfirmTitle: "Bien installés ?",
@@ -715,6 +723,8 @@ const I18N = {
     btnWhatsapp: "Per WhatsApp schreiben",
     btnCallHost: "Anrufen",
     btnEmergency: "Notruf 112",
+    emergencyCodeLabel: "Offizieller 112-Geolokalisierungscode",
+    emergencyCodeHelp: "Im Notfall 112 anrufen und diesen offiziellen Code angeben:",
     waGreeting: "Hallo! Wir sind Gäste in {apt} (Casanova del Monjo) und haben eine Frage.",
 
     arrivalConfirmTitle: "Gut eingerichtet?",

@@ -51,16 +51,13 @@ function loadInitialState() {
     }
   }
 
-  // Apartamento (solo se precarga si viene por URL ?casa= o si ya eligió antes en este móvil)
+  // Apartamento: preguntar SIEMPRE al entrar (no guardar en localStorage)
+  try {
+    localStorage.removeItem('cm_apt');
+    localStorage.removeItem('cm_apt_v2');
+  } catch (e) {}
   const urlApt = (params.get('casa') || params.get('apt') || '').toLowerCase();
-  const savedApt = safeGetStorage('cm_apt_v2');
-  if (urlApt === 'masia' || urlApt === 'agudes') {
-    STATE.apt = urlApt;
-  } else if (savedApt === 'masia' || savedApt === 'agudes') {
-    STATE.apt = savedApt;
-  } else {
-    STATE.apt = null;
-  }
+  STATE.apt = (urlApt === 'masia' || urlApt === 'agudes') ? urlApt : null;
 
   // Checklist
   const savedChecklist = safeGetStorage('cm_checklist');
@@ -172,7 +169,6 @@ function setApartment(apt) {
   if (!APARTMENTS_PUBLIC[apt]) return;
   const wasGate = STATE.apt === null;
   STATE.apt = apt;
-  safeSetStorage('cm_apt_v2', apt);
   renderAll();
   if (wasGate) {
     window.scrollTo({ top: 0, behavior: 'smooth' });

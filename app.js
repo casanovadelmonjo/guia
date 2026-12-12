@@ -828,8 +828,7 @@ let deferredInstallPrompt = null;
 
 function isAppInstalled() {
   return window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true ||
-    safeGetStorage('cm_app_installed_v1') === '1';
+    window.navigator.standalone === true;
 }
 
 function isIOSDevice() {
@@ -862,7 +861,10 @@ function renderInstallModalTexts() {
 }
 
 function showInstallModal() {
-  if (isAppInstalled() || safeGetStorage('cm_install_dismissed_v1') === '1') return;
+  if (isAppInstalled()) return;
+  try {
+    if (sessionStorage.getItem('cm_install_dismissed_session') === '1') return;
+  } catch (e) {}
 
   // Si hay otro modal abierto justo al segundo 30, esperar 5 s para no molestar
   const qrOpen = !document.getElementById('qrModal')?.classList.contains('hidden');
@@ -883,7 +885,9 @@ function showInstallModal() {
 function dismissInstallModal(remember = true) {
   const modal = document.getElementById('installModal');
   if (modal) modal.classList.add('hidden');
-  if (remember) safeSetStorage('cm_install_dismissed_v1', '1');
+  if (remember) {
+    try { sessionStorage.setItem('cm_install_dismissed_session', '1'); } catch (e) {}
+  }
 }
 
 async function triggerInstallApp() {
@@ -896,7 +900,6 @@ async function triggerInstallApp() {
     const choice = await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
     if (choice && choice.outcome === 'accepted') {
-      safeSetStorage('cm_app_installed_v1', '1');
       dismissInstallModal(true);
       showToast(t('installDone'));
     } else {
@@ -908,6 +911,12 @@ async function triggerInstallApp() {
 }
 
 function initPWA() {
+  // Limpiar flags antiguos persistentes para que si alguien desinstala la app vuelva a preguntarle
+  try {
+    localStorage.removeItem('cm_app_installed_v1');
+    localStorage.removeItem('cm_install_dismissed_v1');
+  } catch (e) {}
+
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     let refreshedBySw = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -945,13 +954,12 @@ function initPWA() {
 
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
-    safeSetStorage('cm_app_installed_v1', '1');
     dismissInstallModal(true);
     showToast(t('installDone'));
   });
 
-  // Preguntar a los 30 segundos de estar en la app
-  if (!isAppInstalled() && safeGetStorage('cm_install_dismissed_v1') !== '1') {
+  // Preguntar a los 30 segundos siempre que esté en el navegador (no dentro de la app instalada)
+  if (!isAppInstalled()) {
     setTimeout(showInstallModal, 30000);
   }
 }

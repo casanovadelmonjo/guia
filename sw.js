@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casanova-guia-v6';
+const CACHE_NAME = 'casanova-guia-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const CORE_ASSETS = [
   './crypto-vault.js?v=6',
   './data-entorno.js?v=6',
   './i18n.js?v=6',
-  './app.js?v=6',
+  './app.js?v=7',
   './manifest.webmanifest?v=6',
   './VectisW01-Regular.ttf',
   './masia-rural-casanova-del-monjo-montseny-arbucies.webp',

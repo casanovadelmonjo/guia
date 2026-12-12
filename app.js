@@ -1,6 +1,8 @@
 // =====================================================================
 // ESTADO DE LA GUÍA (Idioma, Apartamento, Pantalla, Filtro, Checklist)
 // =====================================================================
+const APP_VERSION = 8;
+
 const STATE = {
   lang: 'es',
   apt: null, // Obligatorio elegir tras desbloquear
@@ -841,6 +843,15 @@ function renderInstallModalTexts() {
   setText('txtInstallBody', t('installBody'));
   setText('txtInstallBtn', t('installBtn'));
   setText('btnInstallLater', t('installLater'));
+  setText('txtInstallGateBtn', t('installGateBtn'));
+  setText('txtInstallGateSub', t('installGateSub'));
+  setText('txtInstallAlreadyBadge', t('installAlreadyBadge'));
+
+  const btnGate = document.getElementById('btnGateInstall');
+  const badgeGate = document.getElementById('badgeGateInstalled');
+  const installed = isAppInstalled();
+  if (btnGate) btnGate.classList.toggle('hidden', installed);
+  if (badgeGate) badgeGate.classList.toggle('hidden', !installed);
 
   const hintBox = document.getElementById('installHintBox');
   const btnNow = document.getElementById('btnInstallNow');
@@ -857,6 +868,19 @@ function renderInstallModalTexts() {
     hintBox.innerHTML = t('installManualHint');
     hintBox.classList.remove('hidden');
     btnNow.classList.add('hidden');
+  }
+}
+
+function openInstallModalManual() {
+  if (deferredInstallPrompt) {
+    triggerInstallApp();
+    return;
+  }
+  renderInstallModalTexts();
+  const modal = document.getElementById('installModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    refreshIcons();
   }
 }
 
@@ -910,6 +934,40 @@ async function triggerInstallApp() {
   }
 }
 
+let lastUpdateCheck = 0;
+
+async function checkForAppUpdate(swReg = null) {
+  if (!window.location.protocol.startsWith('http')) return;
+  const now = Date.now();
+  if (now - lastUpdateCheck < 25000) return;
+  lastUpdateCheck = now;
+
+  try {
+    const res = await fetch('./version.json?t=' + now, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const remoteVer = Number(data && data.version);
+    if (!remoteVer || remoteVer <= APP_VERSION) return;
+
+    // Evitar bucles si el navegador aún no ha descargado el nuevo app.js
+    try {
+      if (sessionStorage.getItem('cm_reloaded_for_v') === String(remoteVer)) return;
+      sessionStorage.setItem('cm_reloaded_for_v', String(remoteVer));
+    } catch (e) {}
+
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+    if (swReg) {
+      await swReg.update().catch(() => {});
+    }
+    window.location.reload();
+  } catch (e) {
+    // Sin cobertura en el Montseny: seguir funcionando offline sin errores
+  }
+}
+
 function initPWA() {
   // Limpiar flags antiguos persistentes para que si alguien desinstala la app vuelva a preguntarle
   try {
@@ -917,6 +975,7 @@ function initPWA() {
     localStorage.removeItem('cm_install_dismissed_v1');
   } catch (e) {}
 
+  let swRegistration = null;
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     let refreshedBySw = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -925,14 +984,20 @@ function initPWA() {
       window.location.reload();
     });
     navigator.serviceWorker.register('./sw.js').then((reg) => {
+      swRegistration = reg;
       reg.update().catch(() => {});
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          reg.update().catch(() => {});
-        }
-      });
+      checkForAppUpdate(reg);
     }).catch(() => {});
+  } else {
+    checkForAppUpdate(null);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      if (swRegistration) swRegistration.update().catch(() => {});
+      checkForAppUpdate(swRegistration);
+    }
+  });
 
   // Si el móvil recupera la página desde memoria (bfcache), volver a preguntar el apartamento
   window.addEventListener('pageshow', (e) => {

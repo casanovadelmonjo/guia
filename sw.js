@@ -1,12 +1,12 @@
-const CACHE_NAME = 'casanova-guia-v7';
+const CACHE_NAME = 'casanova-guia-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css?v=5',
-  './crypto-vault.js?v=6',
-  './data-entorno.js?v=6',
-  './i18n.js?v=6',
-  './app.js?v=7',
+  './crypto-vault.js?v=8',
+  './data-entorno.js?v=8',
+  './i18n.js?v=8',
+  './app.js?v=8',
   './manifest.webmanifest?v=6',
   './VectisW01-Regular.ttf',
   './masia-rural-casanova-del-monjo-montseny-arbucies.webp',
@@ -38,6 +38,12 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   const isSameOrigin = url.origin === self.location.origin;
+
+  // version.json siempre directo a red (nunca caché) para detectar actualizaciones al instante
+  if (isSameOrigin && url.pathname.endsWith('/version.json')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
 
   event.respondWith(
     fetch(event.request, isSameOrigin ? { cache: 'no-cache' } : undefined)

@@ -3,14 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Casanova del Monjo · Guía del Huésped</title>
+  <title>Casanova del Monjo · Guía del Huésped · Masía Rural en el Montseny</title>
+  <meta name="description" content="Guía oficial del huésped de Casanova del Monjo, masía rural con los apartamentos La Masía y Les Agudes en Arbúcies, Parque Natural del Montseny (Girona). Reserva tu estancia en casanovadelmonjo.com." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://casanovadelmonjo.github.io/guia/" />
+
+  <!-- Open Graph / WhatsApp / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Casanova del Monjo" />
+  <meta property="og:title" content="Casanova del Monjo · Guía del Huésped (Montseny)" />
+  <meta property="og:description" content="Masía rural en Arbúcies, Parque Natural del Montseny. Información práctica para huéspedes de La Masía y Les Agudes. Reservas en casanovadelmonjo.com." />
+  <meta property="og:url" content="https://casanovadelmonjo.github.io/guia/" />
+  <meta property="og:image" content="https://casanovadelmonjo.github.io/guia/masia-rural-casanova-del-monjo-montseny-arbucies.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Datos estructurados Schema.org (conectados a casanovadelmonjo.com) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "@id": "https://casanovadelmonjo.com/#lodging",
+    "name": "Casanova del Monjo",
+    "url": "https://casanovadelmonjo.com/",
+    "mainEntityOfPage": "https://casanovadelmonjo.com/",
+    "image": "https://casanovadelmonjo.github.io/guia/masia-rural-casanova-del-monjo-montseny-arbucies.webp",
+    "logo": "https://casanovadelmonjo.github.io/guia/logotipo-casanova-del-monjo-montseny-blanco.webp",
+    "description": "Masía rural tradicional catalana con los apartamentos independientes La Masía y Les Agudes en Arbúcies, en pleno Parque Natural del Montseny (Girona).",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carretera GI-543, km 3,5",
+      "addressLocality": "Arbúcies",
+      "addressRegion": "Girona",
+      "postalCode": "17401",
+      "addressCountry": "ES"
+    },
+    "containsPlace": [
+      { "@type": "Apartment", "name": "Apartamento La Masía · Casanova del Monjo" },
+      { "@type": "Apartment", "name": "Apartamento Les Agudes · Casanova del Monjo" }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#132c22" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Casanova" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest?v=5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icono-app-oca-casanova-del-monjo-192.png?v=5" />
+  <link rel="shortcut icon" type="image/png" href="icono-app-oca-casanova-del-monjo-192.png?v=5" />
+  <link rel="apple-touch-icon" href="icono-app-oca-casanova-del-monjo-192.png?v=5" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,26 +65,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Estilos propios -->
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <script>window.__splashStart = Date.now();</script>
 </head>
 <body class="min-h-screen bg-[#f5f3ee] text-stone-800 pb-28">
+
+  <!-- PANTALLA DE CARGA: LA OCA VOLANDO (MIN. MEDIO ALETEO) -->
+  <div id="splashScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6">
+    <img src="animacion-oca-volando-casanova-del-monjo-montseny.gif" alt="Oca volando logotipo de Casanova del Monjo en el Montseny" class="w-52 h-auto object-contain" />
+  </div>
 
   <!-- CONTENEDOR PRINCIPAL TIPO APP MÓVIL -->
   <div class="max-w-md mx-auto bg-stone-50 min-h-screen shadow-2xl relative flex flex-col border-x border-stone-200/80">
 
     <!-- ================= CABECERA ================= -->
-    <header class="relative w-full h-56 overflow-hidden bg-stone-900">
+    <header class="relative w-full h-64 overflow-hidden bg-stone-900">
       <img
-        src="cabecera.webp"
+        src="masia-rural-casanova-del-monjo-montseny-arbucies.webp"
         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80';"
-        alt="Casanova del Monjo"
+        alt="Masía rural Casanova del Monjo en Arbúcies, Parque Natural del Montseny"
         class="w-full h-full object-cover opacity-85"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-900/35 to-stone-950/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-900/35 to-stone-950/50"></div>
 
-      <!-- Barra superior: Selector de idioma + QR -->
-      <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-10">
-        <div id="langBar" class="inline-flex items-center bg-stone-950/65 backdrop-blur-md border border-white/15 rounded-full p-0.5 gap-0.5" role="group" aria-label="Idioma">
+      <!-- Barra superior: Idiomas a la izquierda · QR + Burbuja Montseny arriba a la derecha -->
+      <div class="absolute top-3.5 inset-x-3.5 flex items-start justify-between gap-2 z-10">
+        <div id="langBar" class="inline-flex items-center bg-stone-950/65 backdrop-blur-md border border-white/15 rounded-full p-0.5 gap-0.5 shrink-0" role="group" aria-label="Idioma">
           <button type="button" data-lang="es" onclick="setLanguage('es')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">ES</button>
           <button type="button" data-lang="cat" onclick="setLanguage('cat')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">CAT</button>
           <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">EN</button>
@@ -51,31 +98,33 @@
           <button type="button" data-lang="de" onclick="setLanguage('de')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">DE</button>
         </div>
 
-        <button type="button" onclick="toggleQRModal(true)" class="p-2 rounded-full bg-stone-950/65 text-white backdrop-blur-md border border-white/20 active:scale-95 transition" title="QR" aria-label="Código QR">
-          <i data-lucide="qr-code" class="w-4 h-4"></i>
-        </button>
+        <div class="flex flex-col items-end gap-1.5 min-w-0">
+          <button type="button" onclick="toggleQRModal(true)" class="p-2 rounded-full bg-stone-950/65 text-white backdrop-blur-md border border-white/20 active:scale-95 transition shrink-0" title="QR" aria-label="Código QR">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+          </button>
+          <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950/80 text-emerald-200 border border-emerald-700/50 backdrop-blur-md max-w-full">
+            <i data-lucide="trees" class="w-3 h-3 text-emerald-400 shrink-0"></i>
+            <span id="txtParkBadge" class="truncate">Parque Natural del Montseny</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Logotipo oficial y ubicación -->
-      <div class="absolute bottom-4 inset-x-4 text-white">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/80 text-emerald-200 border border-emerald-700/50 backdrop-blur-md mb-2">
-          <i data-lucide="trees" class="w-3 h-3 text-emerald-400"></i>
-          <span id="txtParkBadge">Parque Natural del Montseny</span>
-        </div>
+      <!-- Logotipo oficial ampliado con márgenes estéticos -->
+      <div class="absolute bottom-4 inset-x-5 text-white flex flex-col items-start">
         <h1 class="sr-only">Casanova del Monjo</h1>
         <img
-          src="logo-blanco.webp"
-          alt="Casanova del Monjo"
-          class="h-20 w-auto object-contain drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)]"
+          src="logotipo-casanova-del-monjo-montseny-blanco.webp"
+          alt="Logotipo oficial de Casanova del Monjo en el Montseny"
+          class="h-28 w-auto max-w-[84%] object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.72)]"
         />
-        <p id="txtSubtitle" class="text-[11px] tracking-wider uppercase text-amber-300 font-semibold mt-1">
+        <p id="txtSubtitle" class="text-[11px] tracking-wider uppercase text-amber-300 font-semibold mt-1.5 pl-0.5">
           Arbúcies · Masía Rural
         </p>
       </div>
     </header>
 
     <!-- ================= PANTALLA DE CONTRASEÑA (CIFRADO REAL) ================= -->
-    <section id="passwordGate" class="p-5 flex-1 flex flex-col justify-center">
+    <section id="passwordGate" class="p-5 flex-1 flex flex-col justify-center space-y-4">
       <div class="bg-white rounded-3xl border border-stone-200 shadow-md p-6 space-y-5 text-center">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-[#1b3d2f] text-amber-200 flex items-center justify-center shadow-sm">
           <i data-lucide="lock-keyhole" class="w-7 h-7"></i>
@@ -405,7 +454,7 @@
         <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
           <div class="flex items-center gap-4">
             <div class="w-28 h-28 rounded-2xl bg-gradient-to-b from-stone-100 to-amber-50/60 border border-stone-200/70 p-2 flex items-center justify-center shrink-0 cursor-pointer" onclick="openCurrentCoffeeModal()">
-              <img id="coffeeImage" src="cafetera-italiana.png" alt="Cafetera" class="coffee-cutout max-h-24 w-auto object-contain" />
+              <img id="coffeeImage" src="cafetera-italiana-apartamento-la-masia-casanova-del-monjo.png" alt="Cafetera del apartamento en Casanova del Monjo" class="coffee-cutout max-h-24 w-auto object-contain" />
             </div>
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -495,6 +544,32 @@
           </div>
           <ul id="rulesListBox" class="space-y-2 text-xs text-stone-600 leading-relaxed"></ul>
         </div>
+
+        <!-- Tarjeta Emergencias 112 + Código oficial de geolocalización -->
+        <div class="p-4 rounded-2xl bg-rose-50/85 border border-rose-200 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <i data-lucide="siren" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 id="txtHouseEmergencyTitle" class="font-bold text-rose-950 text-sm leading-tight">Emergencias 112</h3>
+                <p id="txtHouseEmergencyLabel" class="text-[10px] font-bold uppercase tracking-wide text-rose-800/80 mt-0.5">Código 112 de geolocalización de la masía</p>
+              </div>
+            </div>
+            <a href="tel:112" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm active:scale-95 transition shrink-0">
+              <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+              <span>112</span>
+            </a>
+          </div>
+          <p id="txtHouseEmergencyHelp" class="text-xs text-stone-700 leading-relaxed">
+            En caso de emergencia, llama al 112 e indica este código oficial:
+          </p>
+          <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-amber-300 shadow-sm">
+            <span class="font-mono font-extrabold text-lg tracking-wider text-[#132c22]">42AX22/2589</span>
+            <span class="text-[10px] font-bold uppercase tracking-wide text-stone-500">Casanova del Monjo</span>
+          </div>
+        </div>
       </section>
 
       <!-- ============ PANTALLA 3: LA ZONA Y EMERGENCIAS ============ -->
@@ -557,7 +632,7 @@
             <div class="w-10 h-10 mx-auto rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center">
               <i data-lucide="heart" class="w-5 h-5"></i>
             </div>
-            <h4 id="txtChecklistDoneTitle" class="font-vectis text-lg text-white leading-snug">¡Muchas gracias por vuestra estancia!</h4>
+            <h3 id="txtChecklistDoneTitle" class="font-vectis text-lg text-white leading-snug">¡Muchas gracias por vuestra estancia!</h3>
             <p id="txtChecklistDone" class="text-xs text-emerald-100/90 leading-relaxed"></p>
           </div>
         </div>
@@ -604,10 +679,58 @@
 
     </div><!-- /appShell -->
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="text-center py-5 border-t border-stone-200 text-xs text-stone-400">
-      <p class="font-vectis text-stone-600 text-sm">Casanova del Monjo</p>
-      <p class="mt-0.5">Ctra. GI-543, km 3,5 · Arbúcies · Girona</p>
+    <!-- TARJETA DESTACADA DE RESERVAS (SIEMPRE VISIBLE ANTES Y DESPUÉS DE ENTRAR) -->
+    <section class="px-4 pt-2 pb-4">
+      <div class="rounded-3xl bg-gradient-to-br from-[#1b3d2f] via-[#153327] to-[#0f241b] border-2 border-[#d6b480]/80 p-5 text-center space-y-3.5 shadow-xl relative overflow-hidden">
+        <span id="txtBookPromoBadge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#d6b480]/20 text-[#f4ead8] border border-[#d6b480]/45">
+          Reserva directa
+        </span>
+
+        <div class="space-y-1.5">
+          <h3 id="txtBookPromoTitle" class="font-vectis text-2xl text-white leading-tight">¿Aún no tienes reserva?</h3>
+          <p id="txtBookPromoBody" class="text-xs text-emerald-100/90 leading-relaxed">
+            Descubre nuestros apartamentos rurales La Masía y Les Agudes en el Parque Natural del Montseny (Arbúcies). Reserva directamente por web, WhatsApp, teléfono o email.
+          </p>
+        </div>
+
+        <!-- Botón principal a la web -->
+        <a href="https://casanovadelmonjo.com/" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.98]">
+          <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+          <span id="txtBookPromoBtn">Reservar en casanovadelmonjo.com</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+        </a>
+
+        <!-- Canales directos: WhatsApp, Teléfono y Email -->
+        <div class="grid grid-cols-3 gap-2 pt-0.5">
+          <a id="bookWaLink" href="https://wa.me/34698977563" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold text-[11px] flex flex-col items-center justify-center gap-1 shadow-sm transition active:scale-95">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.37 7.34 9.1 7.4 8.87 7.65C8.64 7.9 8 8.5 8 9.72C8 10.94 8.89 12.12 9.01 12.28C9.13 12.44 10.74 14.93 13.23 16C13.82 16.26 14.28 16.42 14.64 16.53C15.23 16.72 15.77 16.69 16.2 16.63C16.68 16.56 17.67 16.03 17.88 15.45C18.09 14.87 18.09 14.38 18.03 14.28C17.97 14.17 17.81 14.11 17.56 13.98C17.31 13.86 16.08 13.26 15.86 13.17C15.63 13.09 15.47 13.05 15.3 13.3C15.14 13.55 14.67 14.11 14.53 14.28C14.38 14.44 14.24 14.46 14 14.34C13.75 14.21 12.96 13.95 12.02 13.12C11.29 12.47 10.8 11.67 10.66 11.42C10.52 11.17 10.64 11.04 10.77 10.91C10.88 10.8 11.02 10.62 11.15 10.47C11.27 10.32 11.31 10.21 11.4 10.05C11.48 9.88 11.44 9.74 11.38 9.62C11.32 9.5 10.85 8.35 10.66 7.88C10.47 7.42 10.28 7.48 10.13 7.47C10 7.47 9.84 7.46 9.68 7.46C9.53 7.46 9.53 7.34 9.53 7.34Z"/>
+            </svg>
+            <span id="txtBookBtnWa">WhatsApp</span>
+          </a>
+
+          <a href="tel:+34698977563" class="py-2.5 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#f4ead8] border border-white/20 font-bold text-[11px] flex flex-col items-center justify-center gap-1 transition active:scale-95">
+            <i data-lucide="phone-call" class="w-4 h-4 text-amber-300"></i>
+            <span id="txtBookBtnTel">Teléfono</span>
+          </a>
+
+          <a id="bookMailLink" href="mailto:info@casanovadelmonjo.com" class="py-2.5 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#f4ead8] border border-white/20 font-bold text-[11px] flex flex-col items-center justify-center gap-1 transition active:scale-95">
+            <i data-lucide="mail" class="w-4 h-4 text-amber-300"></i>
+            <span id="txtBookBtnMail">Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA CON ENLACE SEO A LA WEB OFICIAL -->
+    <footer class="text-center py-5 px-4 border-t border-stone-200 text-xs text-stone-500 space-y-1.5">
+      <p class="font-vectis text-stone-700 text-sm">Casanova del Monjo</p>
+      <p class="text-[11px] text-stone-400">Ctra. GI-543, km 3,5 · Arbúcies · Parque Natural del Montseny</p>
+      <p class="pt-0.5">
+        <a href="https://casanovadelmonjo.com/" target="_blank" rel="noopener" id="txtFooterBookLink" class="inline-flex items-center gap-1 font-semibold text-emerald-800 hover:text-amber-700 underline underline-offset-2 transition">
+          Reservas e información en casanovadelmonjo.com
+        </a>
+      </p>
     </footer>
 
   </div><!-- /CONTENEDOR PRINCIPAL -->
@@ -652,7 +775,7 @@
   <div id="installModal" onclick="if(event.target === this) dismissInstallModal()" class="fixed inset-0 bg-stone-950/75 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl border border-stone-200">
       <div class="flex items-center gap-3.5">
-        <img src="icon-192.png" alt="Casanova del Monjo" class="w-14 h-14 rounded-2xl shadow-md border border-stone-200 shrink-0" />
+        <img src="icono-app-oca-casanova-del-monjo-192.png" alt="Icono de la app Casanova del Monjo" class="w-14 h-14 rounded-2xl shadow-md border border-stone-200 shrink-0" />
         <div class="min-w-0">
           <h3 id="txtInstallTitle" class="font-vectis text-lg text-stone-900 leading-tight">¿Instalar la guía en tu móvil?</h3>
           <p id="txtInstallBody" class="text-xs text-stone-600 mt-1 leading-relaxed">
@@ -719,9 +842,9 @@
   </div>
 
   <!-- SCRIPTS (EL ORDEN IMPORTA) -->
-  <script src="crypto-vault.js?v=4"></script>
-  <script src="data-entorno.js?v=4"></script>
-  <script src="i18n.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="crypto-vault.js?v=5"></script>
+  <script src="data-entorno.js?v=5"></script>
+  <script src="i18n.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

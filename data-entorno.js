@@ -3,19 +3,19 @@
 // Para cambiar la contraseña o añadir los Wi-Fi, abre "generador-clave.html"
 // en tu ordenador y pega aquí el bloque generado.
 // =====================================================================
-const ENCRYPTED_VAULT = {"v":1,"iter":12000,"salt":"iDQtp4K7Jur7noToQA0J/w==","nonce":"B7VVVGDE7wDdnfxIemJAeA==","mac":"c4+wW6/030x5dXpLKzhv1vWHwVeEs6ICF+FbCYyxMD4=","data":"pURmVXeJASEClpd+Gq6MbwusVBB2ddWGNIe8kDx33xxJpTWqmp8oQ14YO814CJdtTxGpEfXOAOyRSlsrFJdootiM2OQlf9Y+/gI+WovvWI3Lz7g8f1fy/nrIxXJJ3Wm34ir73q/GIXUrboO6m8E44p6Rc7XBNdb0MFbqzcTfthP/8rJDYNLEgbHIt7INMoeru/+OPdB51Lh49+pvavatadD3AQLFhz5wVg/iEEAXQJ1yaapwEvDVI02TSZnEycdQAPwQ5TK8QJBdesBWdKeEQqnxHXD41JDPp01Tv6uUDJiATXfhxpTyCmOkaspob/yQNwaMkY8/eFH64K4EK+6QZieML5soeaSuo+zQecrmBeFZdX78M8wKjHo8Pk+UnoibKruF6dHrcr+LOTRu+yEwd0+RazGGcXtRIy1DUxq+PCuFs23PAnB2Vvm4AshEkArq9kfbvRwjrFoSzLsiOltD+IzdJVsjRgXZy0ZhVxgYLrAQI8tfuUL79HqeTl7z1rpUvBdEYekBluM+ANG4/oFsJR4at3ogIj0udipNbEDW0wu9xe/V61vRD5HxfFHzZNqX/DLVMLkZaAjQh66mvEPBX8w3IWAuBcH4xFyuOPysSBy9fzyv/9Y5W5lCOBG8/EYe3kvY0Bw="};
+const ENCRYPTED_VAULT = {"v":1,"iter":12000,"salt":"GM4KJ47HXgUAVA8vaAkc0Q==","nonce":"HO48k/b2WpEtMt8yCu07QQ==","mac":"1JtEA+E4vJzmVLgwZqV8inHI1Om5qfzxxgjSyNBrKko=","data":"U7lzu48iLMl/pFlCiGPwPFXJ7JRvq/4m9agNBjyKv7uS0OcibOf22Gg4no6KMteqk89NWXYG1Ex0SGivx4YpYyDyKm269vjJEvQVgFraFHAYx/mz0YtWbhoeKnQVmrzhwPZb0d4EzrjToGHJVkzY4tpx+3VP1zF0A9CceUEkC/tyICHzNr4TtKIIgWONuYERSPmULKt9YqqmbkKdXG3dh1LZTpaMSw6paKFcmuBnqs1KTBDD2Q6wqT+2OBrFbmrYdEkU+xjf2P/4roiRLcGZ/vih/K5BFwpbTylQYL54C7t/kyCLaHdLI8QYygou9Gl1fyOI2dZtiAurI04lKzR9VwC2mf2G6NR5zBOgtGZiNQJ+GdAB+Xk0mhUdqfQnzxhclG7QVzc3e+q6BRSwU9AXSuNnzyOX6tIVE7JO1iS4R09tG3fZV0n8haLtrjR2OtJVqpX9HerCVyj7x3s5o7d6RkDuyyFAoI118VoXp4T/0rW3/CmmvTtrqx8xW4DaK6+Y2l07g+jdk+J7+cyZDyYBDptYpppSdla/PXoI16EVhgqbH/CV8/ulVKd4ZgNLU0tqyekSdyhGNTajLhNdM0cafHx8N4waZ62JhDqBD9SjuA2Jx3eLWNq632sqATvDV8cQ/dVdlu94+fJof75Sv0lsgQN7tdNu6Im+fcl1yXb68A3QmE8aaCpXrNuF1ujm8hD5TGM5eEoH"};
 
 // Datos públicos de los apartamentos (sin claves ni información privada)
 const APARTMENTS_PUBLIC = {
   masia: {
     id: "masia",
     name: "La Masía",
-    coffeeImg: "cafetera-italiana.png"
+    coffeeImg: "cafetera-italiana-apartamento-la-masia-casanova-del-monjo.png"
   },
   agudes: {
     id: "agudes",
     name: "Les Agudes",
-    coffeeImg: "cafetera-dolce-gusto.png"
+    coffeeImg: "cafetera-dolce-gusto-apartamento-les-agudes-casanova-del-monjo.png"
   }
 };
 

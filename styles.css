@@ -143,6 +143,17 @@ body {
   pointer-events: none;
 }
 
+/* Pantalla de carga con la oca volando */
+#splashScreen {
+  background-color: #153327;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+#splashScreen.splash-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* Respaldo mínimo si no carga Tailwind (zonas sin cobertura en el Montseny) */
 .hidden {
   display: none !important;

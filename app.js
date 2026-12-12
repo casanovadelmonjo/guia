@@ -227,6 +227,19 @@ function renderAll() {
   setText('txtLockTitle', t('lockTitle'));
   setText('txtLockBody', t('lockBody'));
   setText('txtLockBtn', t('lockBtn'));
+  setText('txtBookPromoBadge', t('bookPromoBadge'));
+  setText('txtBookPromoTitle', STATE.secrets ? t('bookPromoTitleUnlocked') : t('bookPromoTitle'));
+  setText('txtBookPromoBody', t('bookPromoBody'));
+  setText('txtBookPromoBtn', t('bookPromoBtn'));
+  setText('txtBookBtnWa', t('bookBtnWa'));
+  setText('txtBookBtnTel', t('bookBtnTel'));
+  setText('txtBookBtnMail', t('bookBtnMail'));
+  setText('txtFooterBookLink', t('footerBookLink'));
+
+  const bookWa = document.getElementById('bookWaLink');
+  if (bookWa) bookWa.href = 'https://wa.me/34698977563?text=' + encodeURIComponent(t('bookWaMsg'));
+  const bookMail = document.getElementById('bookMailLink');
+  if (bookMail) bookMail.href = 'mailto:info@casanovadelmonjo.com?subject=' + encodeURIComponent(t('bookMailSubject'));
   const unlockInput = document.getElementById('unlockInput');
   if (unlockInput) unlockInput.placeholder = t('lockPlaceholder');
   const lockErr = document.getElementById('txtLockError');
@@ -465,6 +478,11 @@ function renderHouse() {
   setText('txtTrash1Badge', t('trashPoint1Badge'));
   setText('txtTrash1', t('trashPoint1'));
   setText('txtTrash2', t('trashPoint2'));
+
+  // Emergencias 112 en La Casa
+  setText('txtHouseEmergencyTitle', t('btnEmergency'));
+  setText('txtHouseEmergencyLabel', t('emergencyCodeLabel'));
+  setText('txtHouseEmergencyHelp', t('emergencyCodeHelp'));
 }
 
 function renderZone() {
@@ -934,9 +952,34 @@ function initPWA() {
 }
 
 // =====================================================================
+// PANTALLA DE CARGA (OCA VOLANDO · MÍNIMO MEDIO ALETEO)
+// =====================================================================
+function hideSplashWhenReady() {
+  const splash = document.getElementById('splashScreen');
+  if (!splash) return;
+  const MIN_HALF_FLAP_MS = 520; // Medio aleteo suave incluso si carga al instante
+  const elapsed = Date.now() - (window.__splashStart || Date.now());
+  const remaining = Math.max(0, MIN_HALF_FLAP_MS - elapsed);
+
+  setTimeout(() => {
+    splash.classList.add('splash-hide');
+    setTimeout(() => {
+      splash.remove();
+    }, 380);
+  }, remaining);
+}
+
+// =====================================================================
 // ARRANQUE INICIAL
 // =====================================================================
 loadInitialState();
 initDynamicQR();
 renderAll();
 initPWA();
+
+if (document.readyState === 'complete') {
+  hideSplashWhenReady();
+} else {
+  window.addEventListener('load', hideSplashWhenReady, { once: true });
+  setTimeout(hideSplashWhenReady, 1800); // Respaldo si algún recurso externo tarda
+}

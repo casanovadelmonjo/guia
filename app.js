@@ -891,8 +891,28 @@ async function triggerInstallApp() {
 
 function initPWA() {
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    let refreshedBySw = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshedBySw) return;
+      refreshedBySw = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
   }
+
+  // Si el móvil recupera la página desde memoria (bfcache), volver a preguntar el apartamento
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      const params = new URLSearchParams(window.location.search);
+      const urlApt = (params.get('casa') || params.get('apt') || '').toLowerCase();
+      if (urlApt !== 'masia' && urlApt !== 'agudes') {
+        STATE.apt = null;
+        renderAll();
+      }
+    }
+  });
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();

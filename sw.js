@@ -1,12 +1,12 @@
-const CACHE_NAME = 'casanova-guia-v3';
+const CACHE_NAME = 'casanova-guia-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './crypto-vault.js',
-  './data-entorno.js',
-  './i18n.js',
-  './app.js',
+  './styles.css?v=4',
+  './crypto-vault.js?v=4',
+  './data-entorno.js?v=4',
+  './i18n.js?v=4',
+  './app.js?v=4',
   './manifest.webmanifest',
   './VectisW01-Regular.ttf',
   './cabecera.webp',
@@ -35,8 +35,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, isSameOrigin ? { cache: 'no-cache' } : undefined)
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();

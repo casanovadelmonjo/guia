@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casanova-guia-v1';
+const CACHE_NAME = 'casanova-guia-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './VectisW01-Regular.ttf',
   './cabecera.webp',
+  './logo-blanco.webp',
   './cafetera-italiana.png',
   './cafetera-dolce-gusto.png',
   './icon-192.png',

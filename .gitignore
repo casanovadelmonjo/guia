@@ -1,0 +1,7 @@
+# Herramienta privada local del anfitrión (no subir al repositorio ni al hosting)
+generador-clave.html
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

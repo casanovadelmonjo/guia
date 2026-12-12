@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Casanova del Monjo · Guía del Huésped</title>
+  <meta name="theme-color" content="#064e3b" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts de apoyo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-[#f5f3ee] text-stone-800 pb-40">
+
+  <!-- CONTENEDOR PRINCIPAL TIPO APP MÓVIL -->
+  <div class="max-w-md mx-auto bg-stone-50 min-h-screen shadow-2xl relative flex flex-col border-x border-stone-200/80">
+
+    <!-- ================= CABECERA ================= -->
+    <header class="relative w-full h-56 overflow-hidden bg-stone-900">
+      <img
+        src="cabecera.webp"
+        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80';"
+        alt="Casanova del Monjo"
+        class="w-full h-full object-cover opacity-85"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-900/35 to-stone-950/45"></div>
+
+      <!-- Barra superior: Selector de idioma + QR -->
+      <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-10">
+        <div id="langBar" class="inline-flex items-center bg-stone-950/65 backdrop-blur-md border border-white/15 rounded-full p-0.5 gap-0.5" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" onclick="setLanguage('es')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">ES</button>
+          <button type="button" data-lang="cat" onclick="setLanguage('cat')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">CAT</button>
+          <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">EN</button>
+          <button type="button" data-lang="fr" onclick="setLanguage('fr')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">FR</button>
+          <button type="button" data-lang="de" onclick="setLanguage('de')" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition">DE</button>
+        </div>
+
+        <button type="button" onclick="toggleQRModal(true)" class="p-2 rounded-full bg-stone-950/65 text-white backdrop-blur-md border border-white/20 active:scale-95 transition" title="QR" aria-label="Código QR">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Título y ubicación -->
+      <div class="absolute bottom-4 inset-x-4 text-white">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/80 text-emerald-200 border border-emerald-700/50 backdrop-blur-md mb-1.5">
+          <i data-lucide="trees" class="w-3 h-3 text-emerald-400"></i>
+          <span id="txtParkBadge">Parque Natural del Montseny</span>
+        </div>
+        <h1 class="font-vectis text-3xl font-normal leading-tight text-white drop-shadow-md">
+          Casanova del Monjo
+        </h1>
+        <p id="txtSubtitle" class="text-[11px] tracking-wider uppercase text-amber-300 font-semibold mt-0.5">
+          Arbúcies · Masía Rural
+        </p>
+      </div>
+    </header>
+
+    <!-- ================= PANTALLA DE CONTRASEÑA (CIFRADO REAL) ================= -->
+    <section id="passwordGate" class="p-5 flex-1 flex flex-col justify-center">
+      <div class="bg-white rounded-3xl border border-stone-200 shadow-md p-6 space-y-5 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#1b3d2f] text-amber-200 flex items-center justify-center shadow-sm">
+          <i data-lucide="lock-keyhole" class="w-7 h-7"></i>
+        </div>
+
+        <div class="space-y-1.5">
+          <h2 id="txtLockTitle" class="font-vectis text-2xl text-stone-900">Guía privada para huéspedes</h2>
+          <p id="txtLockBody" class="text-xs text-stone-600 leading-relaxed">
+            Introduce la clave de acceso que te enviamos con tu reserva para ver los datos de llegada, el candado y el Wi-Fi.
+          </p>
+        </div>
+
+        <form id="unlockForm" onsubmit="unlockGuide(event)" class="space-y-3">
+          <div class="relative">
+            <input
+              id="unlockInput"
+              type="password"
+              autocomplete="off"
+              inputmode="text"
+              placeholder="Clave de acceso"
+              class="w-full py-3.5 px-4 pr-11 rounded-2xl bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white focus:outline-none text-center font-mono text-lg tracking-widest text-stone-900 transition"
+              required
+            />
+            <button type="button" onclick="togglePasswordVisibility()" aria-label="Mostrar clave" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-stone-400 hover:text-stone-700">
+              <i id="iconEyePass" data-lucide="eye" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <p id="txtLockError" class="hidden text-xs font-semibold text-rose-600"></p>
+
+          <button type="submit" id="txtLockBtn" class="w-full py-3.5 px-4 rounded-2xl bg-[#1b3d2f] hover:bg-[#132c22] text-white font-bold text-sm shadow-md active:scale-[0.98] transition">
+            Acceder a la guía
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= PANTALLA INICIAL OBLIGATORIA: ELEGIR APARTAMENTO ================= -->
+    <section id="apartmentGate" class="hidden p-5 flex-1 flex flex-col justify-center space-y-5">
+      <div class="text-center space-y-1.5">
+        <h2 id="txtWelcomeGateTitle" class="font-vectis text-2xl text-stone-900">¡Bienvenidos!</h2>
+        <p id="txtWelcomeGateBody" class="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto">
+          Antes de empezar, elige en qué apartamento te alojas para mostrarte solo la información de tu casa.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <button type="button" onclick="setApartment('masia')" class="w-full p-4 rounded-2xl bg-white border-2 border-amber-500/40 hover:border-amber-600 shadow-sm hover:shadow-md text-left transition active:scale-[0.98] flex items-center justify-between gap-3 group">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+              <i data-lucide="home" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-vectis text-lg text-stone-900 leading-tight">La Masía</p>
+              <p id="txtAptMasiaGateDesc" class="text-[11px] text-stone-500 mt-1 leading-snug">
+                Calefacción central · Llar de foc · Cafetera italiana · Barbacoa de gas
+              </p>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <button type="button" onclick="setApartment('agudes')" class="w-full p-4 rounded-2xl bg-white border-2 border-emerald-600/40 hover:border-emerald-700 shadow-sm hover:shadow-md text-left transition active:scale-[0.98] flex items-center justify-between gap-3 group">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+              <i data-lucide="mountain" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-vectis text-lg text-stone-900 leading-tight">Les Agudes</p>
+              <p id="txtAptAgudesGateDesc" class="text-[11px] text-stone-500 mt-1 leading-snug">
+                Radiadores a leña · Cafetera Dolce Gusto · Barbacoa de carbón
+              </p>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= CONTENIDO PRINCIPAL (VISIBLE SOLO TRAS ELEGIR APARTAMENTO) ================= -->
+    <div id="appShell" class="hidden flex-1 flex flex-col">
+
+    <!-- ================= SELECTOR DE APARTAMENTO + ACCESOS RÁPIDOS ================= -->
+    <section class="bg-white border-b border-stone-200 px-4 pt-3.5 pb-3 space-y-3 shadow-sm">
+      <div>
+        <p id="txtSelectApt" class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">
+          Elige tu apartamento
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="btnAptMasia" onclick="setApartment('masia')" class="apt-btn p-2.5 rounded-2xl border-2 text-left transition active:scale-[0.98] flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+              <i data-lucide="home" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-vectis text-sm text-stone-900 leading-tight truncate">La Masía</p>
+              <p id="txtAptMasiaSub" class="text-[10px] text-stone-500 leading-tight mt-0.5 truncate">Calefacción central · Llar de foc</p>
+            </div>
+          </button>
+
+          <button type="button" id="btnAptAgudes" onclick="setApartment('agudes')" class="apt-btn p-2.5 rounded-2xl border-2 text-left transition active:scale-[0.98] flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+              <i data-lucide="mountain" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-vectis text-sm text-stone-900 leading-tight truncate">Les Agudes</p>
+              <p id="txtAptAgudesSub" class="text-[10px] text-stone-500 leading-tight mt-0.5 truncate">Estufa de leña · Radiadores</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de 3 datos rápidos a 1 toque -->
+      <div class="grid grid-cols-3 gap-2">
+        <a id="quickMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="secret-maps-house py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+          <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700"></i>
+          <span id="txtQuickMaps" class="text-[11px] font-bold leading-tight">Google Maps</span>
+        </a>
+
+        <div class="py-2 px-2 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 flex flex-col items-center justify-center gap-0.5">
+          <span id="txtQuickGate" class="text-[10px] text-stone-500 font-semibold leading-none">Candado valla</span>
+          <span class="font-mono font-extrabold text-sm text-stone-900 leading-tight flex items-center gap-1">
+            <i data-lucide="lock" class="w-3 h-3 text-stone-600"></i>
+            <span class="secret-gate-code">••••</span>
+          </span>
+        </div>
+
+        <a href="#" class="secret-phone-link py-2 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+          <i data-lucide="phone-call" class="w-4 h-4 text-amber-700"></i>
+          <span id="txtQuickCall" class="text-[11px] font-bold leading-tight">Llamar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CUERPO PRINCIPAL ================= -->
+    <main class="p-4 flex-1 space-y-4">
+
+      <!-- ============ PANTALLA 1: LLEGAR ============ -->
+      <section id="screen-arrive" class="screen-panel space-y-4">
+        <!-- Tarjeta Check-in -->
+        <div class="p-3.5 rounded-2xl bg-emerald-900 text-emerald-50 shadow-sm flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-800/90 text-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p id="txtCheckinBadge" class="text-sm font-bold text-white leading-tight">Check-in desde las 16:00 h</p>
+            <p id="txtCheckinSub" class="text-xs text-emerald-100/90 mt-1 leading-relaxed">
+              Flexible: si necesitáis otra hora, acordadlo por WhatsApp el mismo día de llegada.
+            </p>
+          </div>
+        </div>
+
+        <!-- Botón principal Maps -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="secret-maps-house w-full py-3 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-[0.98]">
+          <i data-lucide="navigation" class="w-4 h-4"></i>
+          <span id="txtBtnOpenMaps">Abrir ubicación en Google Maps</span>
+        </a>
+
+        <!-- Aviso C-25 -->
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-950 flex items-start gap-2.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div class="text-xs leading-relaxed">
+            <p id="txtC25Title" class="font-bold text-amber-900 uppercase tracking-wide text-[11px]">Si vienes por la C-25 (Eix Transversal)</p>
+            <p id="txtC25Body" class="mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- Línea de tiempo de 3 pasos (DESPLEGABLE / CONTRAÍBLE) -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-700/25 shadow-sm overflow-hidden">
+          <button type="button" id="btnToggleSteps" onclick="toggleArrivalSteps()" aria-expanded="false" aria-controls="arrivalStepsBody" class="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-stone-50 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <i data-lucide="route" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 id="txtStepsTitle" class="font-vectis text-lg text-stone-900 leading-tight">Cómo llegar paso a paso</h2>
+                <p id="txtStepsToggleHint" class="text-[11px] text-emerald-800 font-semibold mt-0.5">Ver fotos, candado y desvíos</p>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 flex items-center justify-center shrink-0">
+              <i data-lucide="chevron-down" id="iconArrivalSteps" class="w-4 h-4 transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <div id="arrivalStepsBody" class="collapsible-body">
+            <div class="collapsible-inner">
+              <div class="px-4 pb-4 pt-2 border-t border-stone-100">
+                <div class="relative space-y-6">
+                  <div class="timeline-line" aria-hidden="true"></div>
+
+                  <!-- Paso 1 -->
+                  <div class="relative pl-10">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-emerald-700 text-white font-bold text-sm flex items-center justify-center shadow-sm">1</div>
+                    <h3 id="txtStep1Title" class="font-bold text-stone-900 text-sm">Desvío «Mas Mengol»</h3>
+                    <p id="txtStep1Body" class="text-xs text-stone-600 leading-relaxed mt-1"></p>
+                    <div onclick="openSecretPhoto('step1Img')" class="mt-2.5 rounded-xl overflow-hidden border border-stone-200 bg-stone-100 relative cursor-pointer active:scale-[0.99] transition">
+                      <img id="imgStep1" src="" alt="Desvío" loading="lazy" class="w-full h-44 object-cover" />
+                      <span class="zoom-pill absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-stone-950/75 text-white text-[11px] font-medium backdrop-blur-md flex items-center gap-1.5 border border-white/20">
+                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                        <span class="txt-zoom-photo">Ampliar foto</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Paso 2 -->
+                  <div class="relative pl-10">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-emerald-700 text-white font-bold text-sm flex items-center justify-center shadow-sm">2</div>
+                    <h3 id="txtStep2Title" class="font-bold text-stone-900 text-sm">Puerta de entrada a la finca</h3>
+                    <p id="txtStep2Body" class="text-xs text-stone-600 leading-relaxed mt-1"></p>
+
+                    <div onclick="openSecretPhoto('step2Img')" class="mt-2.5 rounded-xl overflow-hidden border border-stone-200 bg-stone-100 relative cursor-pointer active:scale-[0.99] transition">
+                      <img id="imgStep2" src="" alt="Puerta de entrada" loading="lazy" class="w-full h-44 object-cover" />
+                      <span class="zoom-pill absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-stone-950/75 text-white text-[11px] font-medium backdrop-blur-md flex items-center gap-1.5 border border-white/20">
+                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                        <span class="txt-zoom-photo">Ampliar foto</span>
+                      </span>
+                    </div>
+
+                    <!-- Código candado (combinación física, no copiable) -->
+                    <div class="mt-2.5 p-3 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <i data-lucide="lock" class="w-4 h-4 text-stone-700"></i>
+                        <span id="txtGateCodeLabel" class="text-xs font-bold text-stone-800">Código del candado</span>
+                      </div>
+                      <span class="secret-gate-code font-mono font-extrabold text-base tracking-widest text-stone-900 bg-white px-3.5 py-1 rounded-lg border border-stone-300 shadow-sm">
+                        ••••
+                      </span>
+                    </div>
+
+                    <!-- Aviso obligatorio cerrar -->
+                    <div class="mt-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 text-xs leading-relaxed flex items-start gap-2">
+                      <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                      <p id="txtGateCloseAlert"></p>
+                    </div>
+                  </div>
+
+                  <!-- Paso 3: Ambos desvíos visibles a la vez (resaltando el seleccionado) -->
+                  <div class="relative pl-10">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">3</div>
+                    <h3 id="txtStep3Title" class="font-bold text-stone-900 text-sm">Desvío y aparcamiento dentro de la finca</h3>
+                    <p id="txtStep3Intro" class="text-xs text-stone-600 leading-relaxed mt-1"></p>
+
+                    <div class="mt-2.5 space-y-2">
+                      <!-- Opción La Masía -->
+                      <div id="parkingCardMasia" class="p-3 rounded-xl border-2 transition flex items-start gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                          <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                          <div class="flex items-center justify-between gap-2">
+                            <p class="font-vectis text-sm text-stone-900 leading-tight">La Masía</p>
+                            <span id="tagSelectedMasia" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-600 text-white">Tu apartamento</span>
+                          </div>
+                          <p id="txtStep3Masia" class="text-xs text-stone-700 leading-relaxed mt-0.5"></p>
+                        </div>
+                      </div>
+
+                      <!-- Opción Les Agudes -->
+                      <div id="parkingCardAgudes" class="p-3 rounded-xl border-2 transition flex items-start gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                          <div class="flex items-center justify-between gap-2">
+                            <p class="font-vectis text-sm text-stone-900 leading-tight">Les Agudes</p>
+                            <span id="tagSelectedAgudes" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-700 text-white">Tu apartamento</span>
+                          </div>
+                          <p id="txtStep3Agudes" class="text-xs text-stone-700 leading-relaxed mt-0.5"></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de confirmación de llegada por WhatsApp -->
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-sm space-y-3">
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 id="txtArrivalConfirmTitle" class="font-bold text-emerald-950 text-sm">¿Ya habéis llegado?</h3>
+              <p id="txtArrivalConfirmBody" class="text-xs text-emerald-900/85 mt-0.5 leading-relaxed">
+                Cuando estéis en el apartamento y veáis que está todo correcto, por favor avisadnos por WhatsApp.
+              </p>
+            </div>
+          </div>
+          <a id="btnArrivalWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.37 7.34 9.1 7.4 8.87 7.65C8.64 7.9 8 8.5 8 9.72C8 10.94 8.89 12.12 9.01 12.28C9.13 12.44 10.74 14.93 13.23 16C13.82 16.26 14.28 16.42 14.64 16.53C15.23 16.72 15.77 16.69 16.2 16.63C16.68 16.56 17.67 16.03 17.88 15.45C18.09 14.87 18.09 14.38 18.03 14.28C17.97 14.17 17.81 14.11 17.56 13.98C17.31 13.86 16.08 13.26 15.86 13.17C15.63 13.09 15.47 13.05 15.3 13.3C15.14 13.55 14.67 14.11 14.53 14.28C14.38 14.44 14.24 14.46 14 14.34C13.75 14.21 12.96 13.95 12.02 13.12C11.29 12.47 10.8 11.67 10.66 11.42C10.52 11.17 10.64 11.04 10.77 10.91C10.88 10.8 11.02 10.62 11.15 10.47C11.27 10.32 11.31 10.21 11.4 10.05C11.48 9.88 11.44 9.74 11.38 9.62C11.32 9.5 10.85 8.35 10.66 7.88C10.47 7.42 10.28 7.48 10.13 7.47C10 7.47 9.84 7.46 9.68 7.46C9.53 7.46 9.53 7.34 9.53 7.34Z"/>
+            </svg>
+            <span id="txtBtnArrivalConfirm">Avisar por WhatsApp que todo está OK</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ PANTALLA 2: LA CASA (ADAPTADA AL APARTAMENTO) ============ -->
+      <section id="screen-house" class="screen-panel space-y-3.5 hidden">
+        <!-- Wi-Fi -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="wifi" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p id="txtWifiTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">Conexión Wi-Fi</p>
+                <span class="apt-chip px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-stone-100 text-stone-700">La Masía</span>
+              </div>
+              <p id="wifiDetailsBox" class="text-xs text-stone-700 mt-0.5 leading-snug"></p>
+            </div>
+          </div>
+          <button type="button" id="btnCopyWifi" onclick="copyWifi()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-900 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition shrink-0">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="txtCopyWifi">Copiar clave</span>
+          </button>
+        </div>
+
+        <!-- Cafetera con foto sin fondo -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="w-28 h-28 rounded-2xl bg-gradient-to-b from-stone-100 to-amber-50/60 border border-stone-200/70 p-2 flex items-center justify-center shrink-0 cursor-pointer" onclick="openCurrentCoffeeModal()">
+              <img id="coffeeImage" src="cafetera-italiana.png" alt="Cafetera" class="coffee-cutout max-h-24 w-auto object-contain" />
+            </div>
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <i data-lucide="coffee" class="w-4 h-4 text-amber-700"></i>
+                <h3 id="txtCoffeeTitle" class="font-bold text-stone-900 text-sm">Cafetera Italiana</h3>
+              </div>
+              <p id="txtCoffeeBody" class="text-xs text-stone-600 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Basuras y Reciclaje (justo debajo de la cafetera) -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="recycle" class="w-4 h-4"></i>
+            </div>
+            <h3 id="txtTrashTitle" class="font-bold text-stone-900 text-sm">Basuras y Reciclaje</h3>
+          </div>
+          <p id="txtTrashBody" class="text-xs text-stone-600 leading-relaxed"></p>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="secret-trash-1 py-2.5 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-700 hover:text-white text-emerald-950 border-2 border-emerald-400/70 text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition active:scale-95 text-center group">
+              <span id="txtTrash1Badge" class="px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wide font-extrabold bg-emerald-700 text-white group-hover:bg-white group-hover:text-emerald-800">Más cercano</span>
+              <span class="flex items-center gap-1 mt-0.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                <span id="txtTrash1">Dir. Viladrau</span>
+              </span>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="secret-trash-2 py-2.5 px-2.5 rounded-xl bg-stone-50 hover:bg-emerald-700 hover:text-white text-stone-800 border border-stone-200 text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition active:scale-95 text-center">
+              <span class="flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                <span id="txtTrash2">Dir. Arbúcies</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Calefacción y Fuego (dinámico) -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="flame" class="w-4 h-4"></i>
+              </div>
+              <h3 id="txtHeatTitle" class="font-bold text-stone-900 text-sm">Calefacción y Llar de foc</h3>
+            </div>
+            <span class="apt-chip px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200">La Masía</span>
+          </div>
+          <div id="heatContentBox" class="text-xs text-stone-600 leading-relaxed space-y-2"></div>
+        </div>
+
+        <!-- Barbacoa (dinámico) -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
+                <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
+              </div>
+              <h3 id="txtBbqTitle" class="font-bold text-stone-900 text-sm">Barbacoa de gas</h3>
+            </div>
+            <span class="apt-chip px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-900 border border-orange-200">La Masía</span>
+          </div>
+          <p id="txtBbqBody" class="text-xs text-stone-600 leading-relaxed"></p>
+        </div>
+
+        <!-- Piscina de temporada -->
+        <div class="bg-sky-50/75 p-4 rounded-2xl border border-sky-200/90 shadow-sm flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+            <i data-lucide="waves" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="txtPoolTitle" class="font-bold text-sky-950 text-sm">Piscina de temporada</h3>
+              <span id="txtPoolDates" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-sky-800 border border-sky-200">1 de junio – 1 de octubre</span>
+            </div>
+            <p id="txtPoolBody" class="text-xs text-sky-900/90 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Animales, Mascotas y Convivencia -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+              <i data-lucide="paw-print" class="w-4 h-4"></i>
+            </div>
+            <h3 id="txtRulesTitle" class="font-bold text-stone-900 text-sm">Animales, Mascotas y Convivencia</h3>
+          </div>
+          <ul id="rulesListBox" class="space-y-2 text-xs text-stone-600 leading-relaxed"></ul>
+        </div>
+      </section>
+
+      <!-- ============ PANTALLA 3: LA ZONA Y EMERGENCIAS ============ -->
+      <section id="screen-zone" class="screen-panel space-y-3.5 hidden">
+        <div>
+          <h2 id="txtZoneTitle" class="font-vectis text-xl text-stone-900">Explora la Zona</h2>
+          <p id="txtZoneSub" class="text-xs text-stone-500 mt-0.5">Recomendaciones reales en Arbúcies y el Montseny</p>
+        </div>
+
+        <!-- Filtros en 2 líneas (cuadrícula 3x2, siempre visibles sin recortarse) -->
+        <div id="zoneChips" class="grid grid-cols-3 gap-2"></div>
+
+        <!-- Listado de tarjetas -->
+        <div id="zoneList" class="space-y-3"></div>
+      </section>
+
+      <!-- ============ PANTALLA 4: SALIDA Y AYUDA ============ -->
+      <section id="screen-checkout" class="screen-panel space-y-4 hidden">
+        <!-- Cabecera Check-out -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 id="txtCheckoutTitle" class="font-vectis text-xl text-stone-900">Salida y Check-out</h2>
+              <span id="txtCheckoutBadge" class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">
+                11:00 h · Negociable según reservas
+              </span>
+            </div>
+            <span id="checklistCounter" class="px-2.5 py-1 rounded-xl bg-stone-100 text-stone-700 font-mono text-xs font-bold shrink-0">0/4</span>
+          </div>
+
+          <p id="txtCheckoutSub" class="text-xs text-stone-600 leading-relaxed"></p>
+
+          <!-- Barra de progreso -->
+          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+            <div id="checklistBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <!-- Lista táctil interactiva -->
+          <div id="checklistBox" class="space-y-2 pt-1"></div>
+
+          <!-- Enlaces rápidos a los contenedores desde el check-out -->
+          <div class="pt-2 border-t border-stone-100 space-y-1.5">
+            <p id="txtTrashCheckoutLabel" class="text-[11px] font-bold uppercase tracking-wide text-stone-500 flex items-center gap-1.5">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5 text-emerald-700"></i>
+              <span>Basuras · Ubicación de contenedores</span>
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="secret-trash-1 py-2.5 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-700 hover:text-white text-emerald-950 border border-emerald-300 text-xs font-bold flex flex-col items-center justify-center gap-0.5 text-center transition active:scale-95">
+                <span class="txt-trash-1-inline leading-tight">Basuras · Dir. Viladrau</span>
+                <span class="txt-trash-1-badge-inline text-[10px] font-semibold opacity-80">Más cercano</span>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="secret-trash-2 py-2.5 px-2.5 rounded-xl bg-stone-100 hover:bg-emerald-700 hover:text-white text-stone-900 border border-stone-200 text-xs font-bold flex items-center justify-center text-center transition active:scale-95">
+                <span class="txt-trash-2-inline leading-tight">Basuras · Dir. Arbúcies</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta de agradecimiento al completar los 4 puntos -->
+          <div id="checklistDoneBanner" class="hidden p-4 rounded-2xl bg-gradient-to-br from-[#1b3d2f] to-[#132c22] text-emerald-50 border border-amber-300/30 shadow-md text-center space-y-2 relative overflow-hidden">
+            <div class="w-10 h-10 mx-auto rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+            </div>
+            <h4 id="txtChecklistDoneTitle" class="font-vectis text-lg text-white leading-snug">¡Muchas gracias por vuestra estancia!</h4>
+            <p id="txtChecklistDone" class="text-xs text-emerald-100/90 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Contacto y Emergencias -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+          <div>
+            <h3 id="txtHelpTitle" class="font-bold text-stone-900 text-sm">¿Necesitáis ayuda?</h3>
+            <p id="txtHelpSub" class="text-xs text-stone-500 mt-0.5">Contacto directo con recepción</p>
+          </div>
+
+          <a id="btnWhatsappFull" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.37 7.34 9.1 7.4 8.87 7.65C8.64 7.9 8 8.5 8 9.72C8 10.94 8.89 12.12 9.01 12.28C9.13 12.44 10.74 14.93 13.23 16C13.82 16.26 14.28 16.42 14.64 16.53C15.23 16.72 15.77 16.69 16.2 16.63C16.68 16.56 17.67 16.03 17.88 15.45C18.09 14.87 18.09 14.38 18.03 14.28C17.97 14.17 17.81 14.11 17.56 13.98C17.31 13.86 16.08 13.26 15.86 13.17C15.63 13.09 15.47 13.05 15.3 13.3C15.14 13.55 14.67 14.11 14.53 14.28C14.38 14.44 14.24 14.46 14 14.34C13.75 14.21 12.96 13.95 12.02 13.12C11.29 12.47 10.8 11.67 10.66 11.42C10.52 11.17 10.64 11.04 10.77 10.91C10.88 10.8 11.02 10.62 11.15 10.47C11.27 10.32 11.31 10.21 11.4 10.05C11.48 9.88 11.44 9.74 11.38 9.62C11.32 9.5 10.85 8.35 10.66 7.88C10.47 7.42 10.28 7.48 10.13 7.47C10 7.47 9.84 7.46 9.68 7.46C9.53 7.46 9.53 7.34 9.53 7.34Z"/>
+            </svg>
+            <span id="txtBtnWhatsapp">Escribir por WhatsApp</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="#" class="secret-phone-link py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+              <i data-lucide="phone" class="w-4 h-4 text-emerald-700"></i>
+              <span id="txtBtnCallHost">Llamar</span>
+            </a>
+            <a href="tel:112" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+              <i data-lucide="siren" class="w-4 h-4 text-rose-600"></i>
+              <span id="txtBtnEmergency">Emergencias 112</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    </div><!-- /appShell -->
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="text-center py-5 border-t border-stone-200 text-xs text-stone-400">
+      <p class="font-vectis text-stone-600 text-sm">Casanova del Monjo</p>
+      <p class="mt-0.5">Ctra. GI-543, km 3,5 · Arbúcies · Girona</p>
+    </footer>
+
+  </div><!-- /CONTENEDOR PRINCIPAL -->
+
+  <!-- BOTÓN FLOTANTE COMPACTO DE WHATSAPP (POR ENCIMA DEL MENÚ Y DEL LOGO DE NETLIFY) -->
+  <div id="floatingWhatsappWrap" class="hidden fixed bottom-36 inset-x-0 max-w-md mx-auto pointer-events-none z-40 px-4 flex justify-end">
+    <a id="fabWhatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="pointer-events-auto w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] text-white shadow-lg border-2 border-white flex items-center justify-center active:scale-95 transition">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.37 7.34 9.1 7.4 8.87 7.65C8.64 7.9 8 8.5 8 9.72C8 10.94 8.89 12.12 9.01 12.28C9.13 12.44 10.74 14.93 13.23 16C13.82 16.26 14.28 16.42 14.64 16.53C15.23 16.72 15.77 16.69 16.2 16.63C16.68 16.56 17.67 16.03 17.88 15.45C18.09 14.87 18.09 14.38 18.03 14.28C17.97 14.17 17.81 14.11 17.56 13.98C17.31 13.86 16.08 13.26 15.86 13.17C15.63 13.09 15.47 13.05 15.3 13.3C15.14 13.55 14.67 14.11 14.53 14.28C14.38 14.44 14.24 14.46 14 14.34C13.75 14.21 12.96 13.95 12.02 13.12C11.29 12.47 10.8 11.67 10.66 11.42C10.52 11.17 10.64 11.04 10.77 10.91C10.88 10.8 11.02 10.62 11.15 10.47C11.27 10.32 11.31 10.21 11.4 10.05C11.48 9.88 11.44 9.74 11.38 9.62C11.32 9.5 10.85 8.35 10.66 7.88C10.47 7.42 10.28 7.48 10.13 7.47C10 7.47 9.84 7.46 9.68 7.46C9.53 7.46 9.53 7.34 9.53 7.34Z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR DESTACADA (ELEVADA POR ENCIMA DEL LOGO DE NETLIFY) -->
+  <nav id="bottomNavWrap" class="hidden fixed bottom-16 inset-x-0 z-40 px-3 pointer-events-none">
+    <div class="bottom-dock max-w-md mx-auto rounded-2xl grid grid-cols-4 gap-1.5 p-1.5 pointer-events-auto">
+      <button type="button" id="nav-arrive" onclick="switchScreen('arrive')" class="bottom-nav-btn active py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 active:scale-95">
+        <i data-lucide="car" class="w-5 h-5"></i>
+        <span id="txtNavArrive" class="text-[11px] font-extrabold tracking-wide">Llegar</span>
+      </button>
+      <button type="button" id="nav-house" onclick="switchScreen('house')" class="bottom-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 active:scale-95">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span id="txtNavHouse" class="text-[11px] font-extrabold tracking-wide">La Casa</span>
+      </button>
+      <button type="button" id="nav-zone" onclick="switchScreen('zone')" class="bottom-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 active:scale-95">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span id="txtNavZone" class="text-[11px] font-extrabold tracking-wide">La Zona</span>
+      </button>
+      <button type="button" id="nav-checkout" onclick="switchScreen('checkout')" class="bottom-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 active:scale-95">
+        <i data-lucide="key-round" class="w-5 h-5"></i>
+        <span id="txtNavCheckout" class="text-[11px] font-extrabold tracking-wide">Salida</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div id="toast" class="toast-hidden fixed bottom-36 left-1/2 z-50 px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-bold shadow-xl">
+    ¡Copiado!
+  </div>
+
+  <!-- MODAL CÓDIGO QR -->
+  <div id="qrModal" onclick="if(event.target === this) toggleQRModal(false)" class="fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-5">
+    <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl border border-stone-100">
+      <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center">
+        <i data-lucide="qr-code" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="font-vectis text-xl font-normal text-stone-900">Casanova del Monjo</h3>
+        <p id="txtQrDesc" class="text-xs text-stone-500 mt-1">Escanea este código para abrir o compartir la guía con tus acompañantes</p>
+      </div>
+      <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 inline-block shadow-inner">
+        <img
+          id="qrImage"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://casanovadelmonjo.com"
+          alt="Código QR Casanova del Monjo"
+          class="w-44 h-44 mx-auto rounded-lg"
+        />
+      </div>
+      <button type="button" id="txtQrClose" onclick="toggleQRModal(false)" class="w-full py-2.5 rounded-xl bg-stone-200 text-stone-800 text-xs font-semibold hover:bg-stone-300 transition">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL AMPLIAR FOTOS (PINCH-TO-ZOOM + DOBLE TOQUE) -->
+  <div id="imageModal" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col select-none">
+    <div class="fixed top-4 right-4 z-20">
+      <button type="button" onclick="toggleImageModal(false)" class="px-4 py-2 rounded-full bg-stone-900/90 hover:bg-stone-800 text-white text-xs font-bold flex items-center gap-1.5 backdrop-blur-md border border-white/25 shadow-lg active:scale-95 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span id="txtImgClose">Cerrar</span>
+      </button>
+    </div>
+    <div id="imageZoomContainer" class="w-screen h-screen overflow-hidden flex items-center justify-center touch-none p-4">
+      <img id="modalImageSrc" src="" alt="Vista ampliada" class="max-w-full max-h-full object-contain transition-transform duration-75 ease-out will-change-transform" />
+    </div>
+    <div class="fixed bottom-5 inset-x-0 pointer-events-none flex justify-center z-20">
+      <span id="txtZoomHint" class="px-3 py-1 rounded-full bg-stone-900/80 text-white/90 text-[11px] backdrop-blur-md border border-white/10">
+        Pellizca con dos dedos o haz doble toque para ampliar
+      </span>
+    </div>
+  </div>
+
+  <!-- SCRIPTS (EL ORDEN IMPORTA) -->
+  <script src="crypto-vault.js"></script>
+  <script src="data-entorno.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

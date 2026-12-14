@@ -1,7 +1,7 @@
 // =====================================================================
 // ESTADO DE LA GUÍA (Idioma, Apartamento, Pantalla, Filtro, Checklist)
 // =====================================================================
-const APP_VERSION = 8;
+const APP_VERSION = 11;
 
 const STATE = {
   lang: 'es',
@@ -10,7 +10,9 @@ const STATE = {
   screen: 'arrive',
   zoneFilter: 'all',
   arrivalStepsOpen: false,
-  checklist: [false, false, false, false]
+  checklist: [false, false, false, false],
+  chatHistory: [],
+  chatSending: false
 };
 
 function refreshIcons() {
@@ -170,6 +172,9 @@ function openSecretPhoto(key) {
 function setApartment(apt) {
   if (!APARTMENTS_PUBLIC[apt]) return;
   const wasGate = STATE.apt === null;
+  if (STATE.apt !== apt) {
+    STATE.chatHistory = [];
+  }
   STATE.apt = apt;
   renderAll();
   if (wasGate) {
@@ -257,7 +262,13 @@ function renderAll() {
   setText('txtQrClose', t('btnClose'));
   setText('txtImgClose', t('btnClose'));
   setText('txtZoomHint', t('zoomHint'));
+  setText('txtChatFabLabel', t('chatFabLabel'));
+  setText('txtChatTitle', t('chatTitle'));
+  setText('txtChatSubtitle', t('chatSubtitle'));
+  const chatIn = document.getElementById('chatInput');
+  if (chatIn) chatIn.placeholder = t('chatPlaceholder');
   renderInstallModalTexts();
+  renderChatUI();
 
   // 1) Bloqueo por contraseña cifrada
   const passGate = document.getElementById('passwordGate');
@@ -819,9 +830,166 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     toggleImageModal(false);
     toggleQRModal(false);
+    closeChatModal();
     dismissInstallModal(false);
   }
 });
+
+// =====================================================================
+// CHAT ASISTENTE GEMINI (POST /api/chat en Cloudflare Worker)
+// =====================================================================
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatChatText(str) {
+  return escapeHtml(str)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+}
+
+function openChatModal() {
+  if (!STATE.secrets || !STATE.apt) return;
+  const modal = document.getElementById('chatModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderChatUI();
+  refreshIcons();
+  const input = document.getElementById('chatInput');
+  if (input) setTimeout(() => input.focus(), 120);
+}
+
+function closeChatModal() {
+  const modal = document.getElementById('chatModal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function renderChatUI() {
+  const box = document.getElementById('chatMessages');
+  const quickRow = document.getElementById('chatQuickRow');
+  if (!box || !STATE.apt) return;
+
+  const aptName = APARTMENTS_PUBLIC[STATE.apt].name;
+  const welcomeText = t('chatWelcome').replace('{apt}', aptName);
+
+  const bubbles = [
+    `<div class="flex justify-start">
+      <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-tl-md bg-white border border-stone-200 text-xs text-stone-800 leading-relaxed shadow-sm">
+        ${formatChatText(welcomeText)}
+      </div>
+    </div>`
+  ];
+
+  STATE.chatHistory.forEach((msg) => {
+    if (msg.role === 'user') {
+      bubbles.push(
+        `<div class="flex justify-end">
+          <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-md bg-[#1b3d2f] text-white text-xs leading-relaxed shadow-sm">
+            ${formatChatText(msg.text)}
+          </div>
+        </div>`
+      );
+    } else {
+      bubbles.push(
+        `<div class="flex justify-start">
+          <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-tl-md bg-white border border-stone-200 text-xs text-stone-800 leading-relaxed shadow-sm">
+            ${formatChatText(msg.text)}
+          </div>
+        </div>`
+      );
+    }
+  });
+
+  if (STATE.chatSending) {
+    bubbles.push(
+      `<div class="flex justify-start">
+        <div class="px-3.5 py-2.5 rounded-2xl rounded-tl-md bg-white border border-stone-200 text-xs text-stone-500 shadow-sm flex items-center gap-2">
+          <span class="chat-dots"><span></span><span></span><span></span></span>
+          <span>${escapeHtml(t('chatThinking'))}</span>
+        </div>
+      </div>`
+    );
+  }
+
+  box.innerHTML = bubbles.join('');
+  box.scrollTop = box.scrollHeight;
+
+  if (quickRow) {
+    const quicks = t('chatQuick') || [];
+    quickRow.innerHTML = quicks.map((q) => `
+      <button type="button" onclick="sendChatPreset(${JSON.stringify(q).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-full bg-white hover:bg-emerald-50 border border-stone-200 hover:border-emerald-400 text-[11px] font-semibold text-stone-700 shrink-0 transition active:scale-95">
+        ${escapeHtml(q)}
+      </button>
+    `).join('');
+  }
+
+  const sendBtn = document.getElementById('btnChatSend');
+  if (sendBtn) sendBtn.disabled = STATE.chatSending;
+}
+
+function sendChatPreset(question) {
+  if (STATE.chatSending) return;
+  const input = document.getElementById('chatInput');
+  if (input) input.value = question;
+  sendChatMessage(null, question);
+}
+
+async function sendChatMessage(e, presetText = '') {
+  if (e) e.preventDefault();
+  if (STATE.chatSending || !STATE.secrets || !STATE.apt) return;
+
+  const input = document.getElementById('chatInput');
+  const message = (presetText || (input ? input.value : '')).trim();
+  if (!message) return;
+
+  if (input) input.value = '';
+  const priorHistory = STATE.chatHistory.slice(-6);
+  STATE.chatHistory.push({ role: 'user', text: message });
+  STATE.chatSending = true;
+  renderChatUI();
+
+  const wifiInfo = (STATE.secrets.wifi && STATE.secrets.wifi[STATE.apt]) || { ssid: '', pass: '' };
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message,
+        history: priorHistory,
+        lang: STATE.lang,
+        apt: STATE.apt,
+        context: {
+          gateCode: STATE.secrets.gateCode,
+          phoneDisplay: STATE.secrets.phoneDisplay,
+          wifiSsid: wifiInfo.ssid,
+          wifiPass: wifiInfo.pass
+        }
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.reply) {
+      STATE.chatHistory.push({ role: 'model', text: data.reply });
+    } else if (res.status === 503 && data.error === 'not_configured') {
+      STATE.chatHistory.push({ role: 'model', text: t('chatErrorConfig') });
+    } else {
+      STATE.chatHistory.push({ role: 'model', text: t('chatErrorOffline') });
+    }
+  } catch (err) {
+    STATE.chatHistory.push({ role: 'model', text: t('chatErrorOffline') });
+  } finally {
+    STATE.chatSending = false;
+    renderChatUI();
+  }
+}
 
 // =====================================================================
 // INSTALACIÓN PWA (PROMPT AUTOMÁTICO A LOS 30 SEGUNDOS)

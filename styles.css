@@ -52,13 +52,28 @@ body {
   background: linear-gradient(to bottom, #a7f3d0, #d6d3d1);
 }
 
-/* Sombra sutil para las cafeteras sin fondo */
-.coffee-cutout {
-  filter: drop-shadow(0 10px 16px rgba(41, 37, 36, 0.16));
-  transition: transform 0.25s ease;
+/* Sombra sutil y encuadre fijo universal para las cafeteras sin fondo (compatible con Poco/MIUI/WebView) */
+.coffee-thumb-box {
+  width: 112px !important;
+  height: 112px !important;
+  min-width: 112px !important;
+  max-width: 112px !important;
+  padding: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
 }
-.coffee-cutout:hover {
-  transform: scale(1.03);
+.coffee-cutout {
+  width: 92px !important;
+  height: 92px !important;
+  max-width: 92px !important;
+  max-height: 92px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+  filter: none !important;
 }
 
 /* Estado activo de la barra de navegación inferior (paleta Casanova del Monjo: verde bosque + tierra/ámbar + crema) */
@@ -154,11 +169,24 @@ body {
   pointer-events: none;
 }
 
+/* Animación sutil de carga en el chat */
+.chat-dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #065f46;
+  margin: 0 2px;
+  animation: chatBounce 1.2s infinite ease-in-out;
+}
+.chat-dots span:nth-child(2) { animation-delay: 0.15s; }
+.chat-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chatBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
 /* Respaldo mínimo si no carga Tailwind (zonas sin cobertura en el Montseny) */
 .hidden {
   display: none !important;
-}
-img {
-  max-width: 100%;
-  height: auto;
 }

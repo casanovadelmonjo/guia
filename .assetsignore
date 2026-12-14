@@ -1,0 +1,7 @@
+# Archivos que NO deben servirse públicamente como estáticos en Cloudflare Workers
+worker.js
+generador-clave.html
+.git
+.gitignore
+.assetsignore
+node_modules
